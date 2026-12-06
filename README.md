@@ -80,3 +80,24 @@ terutama di database cloud, karena setiap query menambah waktu bolak-balik jarin
   Sanctum dan mendaftarkan rute API di `bootstrap/app.php`.
 
 Pada proyek ini `php artisan install:api` dijalankan, dan 6 rute terdaftar di bawah `/api/portfolio`.
+
+## Latihan 5b: RESTful API POST & Validasi
+
+Endpoint `POST /api/portfolio/messages` menerima pesan kontak dengan validasi
+via `StoreMessageRequest`, sanitasi `strip_tags()`, dan rate limiting `throttle:5,1`.
+
+### Pengujian Postman
+
+**Skenario 1: data tidak valid (HTTP 422)**
+
+![Bukti 1 - Validasi gagal 422](docs/screenshots/bukti-1-422.png)
+
+**Skenario 2: data valid (HTTP 201 Created)**
+
+![Bukti 2 - Berhasil 201](docs/screenshots/bukti-2-201.png)
+
+### Verifikasi database MySQL
+
+Data masuk ke tabel `messages` dengan `is_read = 0`.
+
+![Bukti 3 - Tabel messages](docs/screenshots/bukti-3-database.png)

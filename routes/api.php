@@ -5,17 +5,21 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes — Portofolio Publik (Latihan 5a)
+| API Routes — Portofolio Publik
 |--------------------------------------------------------------------------
-| Otomatis berprefix /api dan memakai middleware "api" (stateless).
-| URL: http://127.0.0.1:8000/api/portfolio/profile, dst.
 */
 
 Route::prefix('portfolio')->group(function () {
+    // --- 1. Endpoint Publik (READ-ONLY / GET) ---
     Route::get('/profile',         [PortfolioController::class, 'profile']);
     Route::get('/skills',          [PortfolioController::class, 'skills']);
     Route::get('/projects',        [PortfolioController::class, 'projects']);
     Route::get('/projects/{slug}', [PortfolioController::class, 'projectDetail']);
     Route::get('/experiences',     [PortfolioController::class, 'experiences']);
     Route::get('/certificates',    [PortfolioController::class, 'certificates']);
+
+    // --- 2. Endpoint Publik (MUTATION / POST) ---
+    // Rate limiting: maksimal 5 request per 1 menit per IP untuk mencegah spam.
+    Route::post('/messages', [PortfolioController::class, 'storeMessage'])
+        ->middleware('throttle:5,1');
 });
