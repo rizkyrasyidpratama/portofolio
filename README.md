@@ -101,3 +101,31 @@ via `StoreMessageRequest`, sanitasi `strip_tags()`, dan rate limiting `throttle:
 Data masuk ke tabel `messages` dengan `is_read = 0`.
 
 ![Bukti 3 - Tabel messages](docs/screenshots/bukti-3-database.png)
+
+## Latihan 6: Integrasi Frontend dengan Fetch API
+
+Halaman portofolio memuat skills, proyek, dan sertifikat secara dinamis dari
+REST API Laravel menggunakan `fetch()`. Form kontak mengirim `POST` tanpa reload
+dengan validasi 422 inline, dan widget GitHub memakai API publik eksternal.
+
+### Menjalankan proyek
+
+    composer install
+    cp .env.example .env
+    php artisan key:generate
+    php artisan migrate --seed
+    php artisan serve
+
+### Bukti pengerjaan
+
+**1. Shimmer loading skeleton**
+
+![Skeleton loading](docs/screenshots/lat6-1-skeleton.png)
+
+**2. Validasi 422 inline**
+
+![Validasi 422](docs/screenshots/lat6-2-validasi-422.png)
+
+**3. Respons 201 dan toast sukses**
+
+![Sukses 201](docs/screenshots/lat6-3-sukses-201.png)

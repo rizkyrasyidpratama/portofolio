@@ -106,5 +106,13 @@ class PortfolioSeeder extends Seeder
             'credential_url' => 'https://dicoding.com/certificates/EXAMPLE123',
             'description'    => 'Menyelesaikan modul pengantar HTML, CSS, dan dasar JavaScript.',
         ]);
+
+        Certificate::create([
+            'title'          => 'Responsive Web Design',
+            'issuer'         => 'Coursera',
+            'issued_date'    => '2025-06-20',
+            'credential_url' => 'https://www.coursera.org/account/accomplishments/verify/EXAMPLE456',
+            'description'    => 'Mempelajari layout responsif, Flexbox, Grid, dan prinsip mobile-first.',
+        ]);
     }
 }
