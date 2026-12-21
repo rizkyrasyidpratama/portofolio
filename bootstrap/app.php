@@ -13,7 +13,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Proyek ini tidak punya route web bernama "login". Tamu yang belum
+        // login ke API cukup dijawab 401 JSON, bukan dialihkan ke halaman login.
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => ($request->is('api/*') || $request->expectsJson())
+                ? null
+                : '/admin/login',
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

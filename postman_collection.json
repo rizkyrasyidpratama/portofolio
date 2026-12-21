@@ -1,0 +1,300 @@
+{
+    "info": {
+        "name": "Portofolio API - Latihan 7 (Admin CRUD + Sanctum)",
+        "description": "Login admin (Bearer Token) dan CRUD proyek. Jalankan 'Login Admin' dulu: token tersimpan otomatis di variabel {{token}}.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "project_id",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Autentikasi",
+            "item": [
+                {
+                    "name": "Login Admin",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/login",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "login"]
+                        },
+                        "description": "Menerbitkan Bearer Token. Token disimpan otomatis ke {{token}}.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"admin@demo.com\",\n  \"password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [],
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const res = pm.response.json();",
+                                    "if (res.data && res.data.token) { pm.collectionVariables.set('token', res.data.token); }",
+                                    "pm.test('Login berhasil (200)', () => pm.response.to.have.status(200));"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Cek Profil (me)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/me",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "me"]
+                        },
+                        "description": "Wajib Bearer Token. Tanpa token: 401."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/logout",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "logout"]
+                        },
+                        "description": "Mencabut token yang sedang dipakai."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Admin Projects (wajib Bearer Token)",
+            "item": [
+                {
+                    "name": "Daftar Proyek",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/projects",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "admin", "projects"]
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Tambah Proyek (201)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/projects",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "admin", "projects"]
+                        },
+                        "description": "Menyimpan id proyek baru ke {{project_id}}.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Aplikasi Uji Coba Admin\",\n  \"summary\": \"Proyek percobaan dari panel admin.\",\n  \"description\": \"Deskripsi lengkap proyek percobaan untuk menguji fitur tambah dari API admin.\",\n  \"thumbnail_url\": \"https://placehold.co/640x360\",\n  \"demo_url\": \"https://example.com\",\n  \"github_url\": \"https://github.com/rizkyrasyidpratama\",\n  \"is_featured\": false,\n  \"skill_ids\": [\n    1,\n    2\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [],
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const res = pm.response.json();",
+                                    "if (res.data && res.data.id) { pm.collectionVariables.set('project_id', res.data.id); }",
+                                    "pm.test('Dibuat (201)', () => pm.response.to.have.status(201));"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Detail Proyek",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/projects/{{project_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "admin",
+                                "projects",
+                                "{{project_id}}"
+                            ]
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Ubah Proyek (200)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/projects/{{project_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "admin",
+                                "projects",
+                                "{{project_id}}"
+                            ]
+                        },
+                        "description": "",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Aplikasi Uji Coba Admin (Revisi)\",\n  \"summary\": \"Proyek percobaan dari panel admin.\",\n  \"description\": \"Deskripsi lengkap proyek percobaan untuk menguji fitur tambah dari API admin.\",\n  \"thumbnail_url\": \"https://placehold.co/640x360\",\n  \"demo_url\": \"https://example.com\",\n  \"github_url\": \"https://github.com/rizkyrasyidpratama\",\n  \"is_featured\": false,\n  \"skill_ids\": [\n    1,\n    2\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Hapus Proyek (200)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/projects/{{project_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "admin",
+                                "projects",
+                                "{{project_id}}"
+                            ]
+                        },
+                        "description": "Kirim ulang untuk melihat 404."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Tanpa Token (401)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/projects",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "admin", "projects"]
+                        },
+                        "description": "Bukti proteksi: tanpa Authorization harus 401.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}

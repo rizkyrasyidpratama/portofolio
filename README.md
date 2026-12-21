@@ -1,4 +1,21 @@
-# Portofolio — Latihan 5a: RESTful API (GET Endpoints)
+# Portofolio — Rizky Rasyid Pratama
+
+## 🔑 Akun Demo Pengujian Admin (Latihan 7)
+
+- **URL Login Admin:** `http://127.0.0.1:8000/admin/login`
+- **Email Admin :** `admin@demo.com`
+- **Kata Sandi :** `password123`
+
+<img src="docs/screenshots/foto-saya.png" alt="Foto Rizky Rasyid Pratama" width="150">
+
+|                 |                      |
+| --------------- | -------------------- |
+| **Nama**        | Rizky Rasyid Pratama |
+| **NPM**         | 24312116             |
+| **Mata Kuliah** | Pemrograman Web 2    |
+| **Branch**      | `Lat-7_AdminCRUD`    |
+
+## Latihan 5a: RESTful API (GET Endpoints)
 
 <img src="docs/screenshots/foto-saya.png" alt="Foto Rizky Rasyid Pratama" width="150">
 
@@ -129,3 +146,37 @@ dengan validasi 422 inline, dan widget GitHub memakai API publik eksternal.
 **3. Respons 201 dan toast sukses**
 
 ![Sukses 201](docs/screenshots/lat6-3-sukses-201.png)
+
+## Latihan 7: Admin CRUD & Autentikasi Sanctum
+
+Panel admin untuk mengelola proyek, diamankan dengan Laravel Sanctum (Bearer Token).
+Login menerbitkan token yang disimpan di `localStorage`, dan semua rute `/api/admin/*`
+berada di balik middleware `auth:sanctum` (tanpa token dijawab 401 JSON).
+
+| Method | Endpoint                   | Akses  | Fungsi                       |
+| ------ | -------------------------- | ------ | ---------------------------- |
+| POST   | `/api/login`               | Publik | Login, menerbitkan token     |
+| POST   | `/api/logout`              | Token  | Mencabut token aktif         |
+| GET    | `/api/me`                  | Token  | Data admin yang sedang login |
+| GET    | `/api/admin/projects`      | Token  | Daftar proyek                |
+| POST   | `/api/admin/projects`      | Token  | Tambah proyek (201)          |
+| GET    | `/api/admin/projects/{id}` | Token  | Detail proyek                |
+| PUT    | `/api/admin/projects/{id}` | Token  | Ubah proyek                  |
+| DELETE | `/api/admin/projects/{id}` | Token  | Hapus proyek                 |
+
+Halaman admin: `/admin/login` dan `/admin/dashboard`. Contoh request ada di
+`postman_collection.json` (impor ke Postman).
+
+### Bukti pengerjaan
+
+**1. Login admin dan `admin_token` di Local Storage**
+
+![Login dan token](docs/screenshots/lat7-1-login-token.png)
+
+**2. Dashboard admin dengan tabel proyek**
+
+![Dashboard admin](docs/screenshots/lat7-2-dashboard.png)
+
+**3. Modal konfirmasi hapus**
+
+![Hapus proyek](docs/screenshots/lat7-3-hapus.png)
