@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - Kelola Proyek</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+@vite(['resources/css/app.css', 'resources/js/app.js'])</head>
+
 <body class="bg-slate-50 min-h-screen">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">

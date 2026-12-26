@@ -1,9 +1,19 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* Mode gelap berbasis kelas .dark pada <html> (toggle di welcome.blade.php) */
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Tailwind 4 tidak lagi memberi warna border bawaan; kembalikan ke abu-abu seperti v3 */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
 }
+
+/* Pindai kelas Tailwind dari view Blade dan skrip JS publik */
+@source '../views';
+@source '../../public/js';

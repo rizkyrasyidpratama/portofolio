@@ -13,8 +13,17 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Proyek ini tidak punya route web bernama "login". Tamu yang belum
-        // login ke API cukup dijawab 401 JSON, bukan dialihkan ke halaman login.
+        // Railway menerima HTTPS di proxy lalu meneruskan lewat HTTP. Percayai hanya
+        // header yang dibutuhkan (tanpa X-Forwarded-Prefix) agar link asset() berprotokol https.
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_FOR
+                | Request::HEADER_X_FORWARDED_HOST
+                | Request::HEADER_X_FORWARDED_PORT
+                | Request::HEADER_X_FORWARDED_PROTO,
+        );
+
+        // Tamu yang belum login ke API dijawab 401 JSON, bukan dialihkan.
         $middleware->redirectGuestsTo(
             fn (Request $request) => ($request->is('api/*') || $request->expectsJson())
                 ? null
