@@ -1,8 +1,11 @@
-# Portofolio — Rizky Rasyid Pratama
+# 🌐 Website Portofolio Mahasiswa (Live Production)
 
-## 🔑 Akun Demo Pengujian Admin (Latihan 7)
+- **URL Website Live :** https://portofolio-production-e18383b0.up.railway.app
+- **Status Hosting :** 🟢 Online & Terenkripsi HTTPS
 
-- **URL Login Admin:** `http://127.0.0.1:8000/admin/login`
+## 🔑 Kredensial Akun Demo Pengujian Admin (Latihan 8)
+
+- **URL Login Admin :** https://portofolio-production-e18383b0.up.railway.app/admin/login
 - **Email Admin :** `admin@demo.com`
 - **Kata Sandi :** `password123`
 
@@ -13,7 +16,7 @@
 | **Nama**        | Rizky Rasyid Pratama |
 | **NPM**         | 24312116             |
 | **Mata Kuliah** | Pemrograman Web 2    |
-| **Branch**      | `Lat-7_AdminCRUD`    |
+| **Branch**      | `Lat-8_Deployment`   |
 
 ## Latihan 5a: RESTful API (GET Endpoints)
 
@@ -180,3 +183,35 @@ Halaman admin: `/admin/login` dan `/admin/dashboard`. Contoh request ada di
 **3. Modal konfirmasi hapus**
 
 ![Hapus proyek](docs/screenshots/lat7-3-hapus.png)
+
+## Latihan 8: Deployment Cloud Hosting & Hardening
+
+Website portofolio dipublikasikan di **Railway** dari branch `Lat-8_Deployment`, dengan
+database **MySQL cloud** di proyek yang sama. Aset CSS dan JS dibangun dengan Vite
+(`npm run build`) dan Tailwind CSS 4, bukan lagi CDN.
+
+- **URL live:** https://portofolio-production-e18383b0.up.railway.app
+- **Hardening:** `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` dan kredensial
+  database hanya disimpan di variabel lingkungan Railway. File `.env` tidak ada di repositori,
+  `/.env` menjawab 404, dan `trustProxies` dipasang agar link aset memakai HTTPS.
+- **Keamanan dependensi:** `php` dinaikkan ke `^8.4` dan paket diperbarui sampai
+  `composer audit` bersih.
+- **Skor Lighthouse (Mobile):** Performance 100, Accessibility 100, Best Practices 100, SEO 92.
+
+### Bukti pengerjaan
+
+**1. Website live (HTTPS)**
+
+![Website live](docs/screenshots/lat8-1-website-live-https.png)
+
+**2. Dashboard Railway (status Active dan domain publik)**
+
+![Railway deployments](docs/screenshots/lat8-2-railway-deployments.png)
+
+**3. Akses `/.env` ditolak (404)**
+
+![Env 404](docs/screenshots/lat8-3-env-404.png)
+
+**4. Skor Google Lighthouse (Mobile)**
+
+![Lighthouse](docs/screenshots/lat8-4-lighthouse.png)s
